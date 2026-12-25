@@ -3,6 +3,7 @@
 #include "menu/wifi.h"
 #include "menu/ir.h"
 #include "module/scanwifi.h"
+#include "module/spamwifi.h"
 #include "main.h"
 
 int current_screen = 0;
@@ -42,5 +43,6 @@ void loop() {
         case 8: updateIRMenu(); break;
         case 11: updateSSIDSCANProgressMenu(); break;
         case 12: updateSSIDMenu(); break;
+        case 13: updateWIFISPAMMenu(); break;
     }
 }

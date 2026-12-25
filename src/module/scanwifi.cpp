@@ -60,7 +60,7 @@ void drawSSIDListMenu() {
         }
 
         M5.Display.setCursor(5, 5 + i * 20);
-        M5.Display.println(SSIDlist[itemIndex].substring(0, 18));
+        M5.Display.println(SSIDlist[itemIndex].substring(0, 20));
     }
 }
 

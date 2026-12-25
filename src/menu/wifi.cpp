@@ -3,21 +3,18 @@
 #include "wifi.h"
 #include "../main.h"
 #include "../module/scanwifi.h"
+#include "../module/spamwifi.h"
 
 int WIFIselectedTool = 0;
 int WIFIscrollOffset = 0;
 
 static const char* WIFImenuTools[] = {
     "Scan SSID",
-    "Spam Rickroll",
-    "Spam Big Dick Randy",
-    "Spam FBI Vans",
-    "Spam Random SSID",
-    "Spam Fake Hidden AP",
+    "Spam SSID",
     "Main Menu"
 };
 
-const int WIFImenuLength = 7;
+const int WIFImenuLength = 3;
 const int WIFIvisibleItems = 7;
 
 void drawWIFIMenu() {
@@ -52,11 +49,15 @@ void updateWIFIMenu() {
         switch (WIFIselectedTool) {
             case 0:
                 WIFIselectedTool = 0;
+                WIFIscrollOffset = 0;
                 gotoSSIDSCANProgressMenu();
                 break;
             case 1:
+                WIFIselectedTool = 0;
+                WIFIscrollOffset = 0;
+                gotoWIFISPAMMenu();
                 break;
-            case 6:
+            case 2:
                 current_screen = 0;
                 WIFIselectedTool = 0;
                 WIFIscrollOffset = 0;
